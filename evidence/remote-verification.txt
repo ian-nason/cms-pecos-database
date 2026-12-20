@@ -1,0 +1,31 @@
+Remote verification — Nason/cms-pecos-database (2026-12-20)
+
+Published revision (card commit, pinned URLs): faaadda8120fce8eec4bae8bed776cbee633177f
+Data commit: c268b3f01f8219659ff44c08b56771ac43f99f01
+Attach URL:
+https://huggingface.co/datasets/Nason/cms-pecos-database/resolve/faaadda8120fce8eec4bae8bed776cbee633177f/cms-pecos.duckdb
+Local cms-pecos.duckdb SHA-256:
+564004b18ad927378b1e068fc2d65695ac4b92f22c4f5b5d08ac59cfd7e59ba2
+(exact-identity verification by datapond-build 0.1.5 publish_release: LFS sha256 for
+cms-pecos.duckdb; git blob OIDs for README.md, DICTIONARY.md, release-manifest.json)
+
+1) Anonymous 16-byte range request (no HF token in environment):
+   curl -s -L -r 0-15 <attach URL>
+   -> HTTP 206, content-length: 16
+   -> bytes: 06d7 6f27 c2da b3b9 4455 434b 4000 0000  ("DUCK@" magic at offset 8)
+
+2) Anonymous bounded DuckDB httpfs query (memory_limit 512MB, threads 1, READ_ONLY
+   attach, clean HOME, no HF token):
+   SELECT table_name, row_count FROM db._metadata
+   -> [('order_referring', 2081389), ('snapshot', 1)]
+   SELECT count(*), count(DISTINCT npi) FROM db.order_referring
+   -> (2081389, 2081385)
+   Per-flag GROUP BY (coalesce(flag,'NULL')):
+   -> partb   N 102699  / Y 1978690   (no NULL)
+   -> dme     N 23361   / Y 2058028   (no NULL)
+   -> hha     N 375909  / Y 1705480   (no NULL)
+   -> pmd     N 450814  / Y 1630575   (no NULL)
+   -> hospice N 938078  / Y 1143311   (no NULL)
+   All equal the payload-side Python parse counters (GATE C) exactly.
+   SELECT snapshot_date, payload_sha256, data_rows FROM db.snapshot
+   -> (2026-12-11, df59f66636264808de34d2bff887c60ee4e93b6c925b73863080178e494c53da, 2081389)
