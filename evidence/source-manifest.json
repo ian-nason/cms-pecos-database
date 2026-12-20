@@ -1,0 +1,33 @@
+{
+  "edition": "Order and Referring : 2026-12-11 (CMS PECOS weekly extract, week 2026-11-29 .. 2026-12-05)",
+  "catalog": {
+    "url": "https://data.cms.gov/data.json",
+    "dataset_title": "Order and Referring : 2026-12-11",
+    "modified": "2026-12-11",
+    "temporal": {"startDate": "2026-11-29", "endDate": "2026-12-05"},
+    "publisher": "Office of Enterprise Data and Analytics (OEDA), Centers for Medicare and Medicaid Services (CMS)",
+    "accessLevel": "public",
+    "dataset_viewer_uuid": "c99b5865-1119-4436-bb80-c5af2773ea1f",
+    "dataset_csv_uuid": "45c3fcf0-4feb-4362-b2a0-2fad31bd4505",
+    "retrieved": "2026-12-20"
+  },
+  "landing_page": "https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/order-and-referring",
+  "data_dictionary": "https://data.cms.gov/resources/order-and-referring-data-dictionary",
+  "source_csv": {
+    "url": "https://data.cms.gov/sites/default/files/2026-12/5cbb36b7-d149-4542-bb46-9436325bee7c/OrderReferring_20261210.csv",
+    "sha256": "df59f66636264808de34d2bff887c60ee4e93b6c925b73863080178e494c53da",
+    "bytes": 74419562,
+    "last_modified": "Fri, 11 Dec 2026 17:01:43 GMT",
+    "retrieved": "2026-12-20",
+    "data_rows": 2081389,
+    "header": ["NPI", "LAST_NAME", "FIRST_NAME", "PARTB", "DME", "HHA", "PMD", "HOSPICE"]
+  },
+  "scope_note": "Names-free projection: LAST_NAME and FIRST_NAME are never ingested; only NPI, the five eligibility flags, and the payload row number are kept. Single snapshot (2026-12-11) only; not historical eligibility.",
+  "rights": {
+    "license_url_dcat": "https://www.usa.gov/government-works",
+    "resolves_to": "https://www.usa.gov/government-copyright",
+    "checked": "2026-12-20",
+    "permits": "U.S. government works created by federal officers/employees as part of official duties are not subject to copyright (17 U.S.C. 105) and may be used and redistributed; no implied government endorsement; third-party content, publicity/privacy rights may carry separate restrictions. The Order and Referring file is a CMS-produced administrative dataset published with accessLevel public; this projection additionally drops the provider name columns."
+  },
+  "license": "US government work (public domain)"
+}

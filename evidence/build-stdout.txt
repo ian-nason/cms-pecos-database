@@ -1,0 +1,90 @@
+  Exported /home/inason/datapond-maintenance/cms-pecos-database/DICTIONARY.md
+{
+  "snapshot_date": "2026-12-11",
+  "source_csv_url": "https://data.cms.gov/sites/default/files/2026-12/5cbb36b7-d149-4542-bb46-9436325bee7c/OrderReferring_20261210.csv",
+  "landing_page": "https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/order-and-referring",
+  "license_url": "https://www.usa.gov/government-works",
+  "payload": {
+    "path": "/home/inason/datapond-scratch/run-20261220-fable/pecos/downloads/OrderReferring_20261210.csv",
+    "bytes": 74419562,
+    "bytes_expected": 74419562,
+    "sha256": "df59f66636264808de34d2bff887c60ee4e93b6c925b73863080178e494c53da",
+    "sha256_expected": "df59f66636264808de34d2bff887c60ee4e93b6c925b73863080178e494c53da"
+  },
+  "reconciliation": {
+    "baseline": {
+      "data_rows": 2081389,
+      "distinct_npis": 2081385,
+      "duplicate_npi_values": 4,
+      "duplicate_extra_rows": 4,
+      "flag_counts": {
+        "PARTB": {
+          "Y": 1978690,
+          "N": 102699,
+          "NULL": 0
+        },
+        "DME": {
+          "Y": 2058028,
+          "N": 23361,
+          "NULL": 0
+        },
+        "HHA": {
+          "Y": 1705480,
+          "N": 375909,
+          "NULL": 0
+        },
+        "PMD": {
+          "Y": 1630575,
+          "N": 450814,
+          "NULL": 0
+        },
+        "HOSPICE": {
+          "Y": 1143311,
+          "N": 938078,
+          "NULL": 0
+        }
+      }
+    },
+    "observed": {
+      "data_rows": 2081389,
+      "distinct_npis": 2081385,
+      "duplicate_npi_values": 4,
+      "duplicate_extra_rows": 4,
+      "flag_counts": {
+        "PARTB": {
+          "Y": 1978690,
+          "N": 102699,
+          "NULL": 0
+        },
+        "DME": {
+          "Y": 2058028,
+          "N": 23361,
+          "NULL": 0
+        },
+        "HHA": {
+          "Y": 1705480,
+          "N": 375909,
+          "NULL": 0
+        },
+        "PMD": {
+          "Y": 1630575,
+          "N": 450814,
+          "NULL": 0
+        },
+        "HOSPICE": {
+          "Y": 1143311,
+          "N": 938078,
+          "NULL": 0
+        }
+      }
+    },
+    "reconciled": true
+  },
+  "table_counts": {
+    "order_referring": 2081389,
+    "snapshot": 1
+  },
+  "output": "data/cms-pecos.duckdb",
+  "status": "ok"
+}
+BUILD OK -> data/cms-pecos.duckdb

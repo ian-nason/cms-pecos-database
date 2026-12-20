@@ -1,0 +1,35 @@
+repo: Nason/cms-pecos-database
+file: cms-pecos.duckdb
+pretty_name: CMS PECOS Order and Referring (names-free NPI eligibility snapshot, 2026-12-11)
+license: other
+license_name: us-government-public-domain
+license_link: https://www.usa.gov/government-works
+tags: [medicare, pecos, npi, order-and-referring, provider-enrollment, cms, health-policy, public-data, duckdb]
+size_category: 1M<n<10M
+alias: db
+intro: |
+  A names-free projection of the CMS PECOS "Order and Referring" dataset, snapshot
+  of December 11, 2026 (PECOS extract week 2026-11-29 .. 2026-12-05): the NPI and
+  the five verbatim Medicare fee-for-service eligibility flags (PARTB, DME, HHA,
+  PMD, HOSPICE) for all 2,081,389 payload rows (2,081,385 distinct NPIs; 4 NPIs
+  appear twice). LAST_NAME/FIRST_NAME are excluded by design. Flags are kept
+  exactly as published: Y = can order/refer, N = cannot, NULL = empty in the
+  payload (none in this snapshot). An NPI absent from the table is unknown - not
+  "N" - and a current Y is a point-in-time fact, not historical eligibility.
+quick_start_sql: |
+  SELECT partb, dme, hha, pmd, hospice, count(*) AS providers
+  FROM db.order_referring
+  GROUP BY ALL ORDER BY providers DESC LIMIT 10;
+footer: |
+  Scope is deliberately restricted to a names-free, single-snapshot projection:
+  the LAST_NAME and FIRST_NAME payload columns are never ingested, and only the
+  2026-12-11 snapshot is represented (see the `snapshot` table for provenance).
+  This dataset answers "could NPI X order/refer as of 2026-12-11", nothing else:
+  joins against it must treat unmatched NPIs as unknown (NULL), not as N, and a
+  Y here says nothing about eligibility on any earlier claim date.
+  Official source page: https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/order-and-referring
+  Source CSV: https://data.cms.gov/sites/default/files/2026-12/5cbb36b7-d149-4542-bb46-9436325bee7c/OrderReferring_20261210.csv
+  Retrieved December 20, 2026; CSV SHA-256:
+  df59f66636264808de34d2bff887c60ee4e93b6c925b73863080178e494c53da.
+  License: U.S. government work (public domain), per the CMS DCAT catalog entry.
+  Build pipeline and documentation: https://github.com/ian-nason/cms-pecos-database
