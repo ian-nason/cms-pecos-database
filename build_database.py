@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the names-free CMS PECOS "Order and Referring" eligibility database.
 
-Source: the CMS "Order and Referring : 2026-12-11" snapshot (data.cms.gov), the
+Source: the CMS "Order and Referring : 2026-12-22" snapshot (data.cms.gov), the
 weekly PECOS extract of every physician / non-physician practitioner who is of a
 type/specialty legally eligible to order and refer in Medicare fee-for-service
 and who has a current Medicare enrollment record.
@@ -20,7 +20,7 @@ Semantics (documented, never coerced):
 * NULL - would mean the flag cell was empty in the payload (none in this
          snapshot; the build records the count). An NPI *absent from the table*
          is a different, third thing: unknown/not listed, NOT 'N'.
-* This is a point-in-time snapshot (2026-12-11). A current 'Y' is NOT evidence
+* This is a point-in-time snapshot (2026-12-22). A current 'Y' is NOT evidence
   of historical eligibility on any earlier date.
 
 Gates (the build hard-fails on any mismatch):
@@ -35,7 +35,7 @@ Gates (the build hard-fails on any mismatch):
            reproduce GATE C's Python-side counters exactly.
 
 Usage:
-    python build_database.py --csv path/to/OrderReferring_20261210.csv \
+    python build_database.py --csv path/to/OrderReferring_20261221.csv \
         --out data/cms-pecos.duckdb [--validation-out evidence/validation.json]
     python build_database.py --download --workdir data/
 """
@@ -51,42 +51,42 @@ from collections import Counter
 from pathlib import Path
 
 # --- Pinned source identity (DCAT catalog https://data.cms.gov/data.json, ---
-# --- dataset "Order and Referring : 2026-12-11", retrieved 2026-12-20).  ---
+# --- dataset "Order and Referring : 2026-12-22", retrieved 2026-12-23).  ---
 SOURCE_LANDING_PAGE = (
     "https://data.cms.gov/provider-characteristics/"
     "medicare-provider-supplier-enrollment/order-and-referring"
 )
 SOURCE_CSV_URL = (
     "https://data.cms.gov/sites/default/files/2026-12/"
-    "5cbb36b7-d149-4542-bb46-9436325bee7c/OrderReferring_20261210.csv"
+    "e6d899e2-52f9-4e6a-8882-b014f1e10a4c/OrderReferring_20261221.csv"
 )
 DATASET_VIEWER_UUID = "c99b5865-1119-4436-bb80-c5af2773ea1f"   # latest-snapshot API dataset
-DATASET_CSV_UUID = "45c3fcf0-4feb-4362-b2a0-2fad31bd4505"      # this CSV distribution's API dataset
-SNAPSHOT_DATE = "2026-12-11"          # DCAT `modified` of the snapshot entry
-TEMPORAL_START = "2026-11-29"         # DCAT temporal PeriodOfTime of the extract week
-TEMPORAL_END = "2026-12-05"
-PAYLOAD_SHA256 = "df59f66636264808de34d2bff887c60ee4e93b6c925b73863080178e494c53da"
-PAYLOAD_BYTES = 74_419_562
-PAYLOAD_LAST_MODIFIED = "Fri, 11 Dec 2026 17:01:43 GMT"
-RETRIEVED = "2026-12-20"
+DATASET_CSV_UUID = "91f8c0e5-ba87-47a5-a235-28df7da774ee"      # this CSV distribution's API dataset
+SNAPSHOT_DATE = "2026-12-22"          # DCAT `modified` of the snapshot entry
+TEMPORAL_START = "2026-12-13"         # DCAT temporal PeriodOfTime of the extract week
+TEMPORAL_END = "2026-12-19"
+PAYLOAD_SHA256 = "6e79aed8219c63ebef40232fecd3c9b28e72d18bb9690840a07a65f0f930c759"
+PAYLOAD_BYTES = 74_531_842
+PAYLOAD_LAST_MODIFIED = "Tue, 22 Dec 2026 19:44:53 GMT"
+RETRIEVED = "2026-12-23"
 LICENSE_URL = "https://www.usa.gov/government-works"  # DCAT distribution `license`
 
 EXPECTED_HEADER = ["NPI", "LAST_NAME", "FIRST_NAME", "PARTB", "DME", "HHA", "PMD", "HOSPICE"]
 FLAG_COLS = ["PARTB", "DME", "HHA", "PMD", "HOSPICE"]
 NAME_COL_INDEXES = (1, 2)  # LAST_NAME, FIRST_NAME - validated for shape, never written
 
-# Baseline of this exact payload (independent scan of the pinned CSV, 2026-12-20).
+# Baseline of this exact payload (independent scan of the pinned CSV, 2026-12-23).
 BASELINE = {
-    "data_rows": 2_081_389,
-    "distinct_npis": 2_081_385,
+    "data_rows": 2_084_490,
+    "distinct_npis": 2_084_486,
     "duplicate_npi_values": 4,   # NPIs appearing on 2 rows each
     "duplicate_extra_rows": 4,   # rows beyond the first per duplicated NPI
     "flag_counts": {
-        "PARTB":   {"Y": 1_978_690, "N": 102_699, "NULL": 0},
-        "DME":     {"Y": 2_058_028, "N": 23_361, "NULL": 0},
-        "HHA":     {"Y": 1_705_480, "N": 375_909, "NULL": 0},
-        "PMD":     {"Y": 1_630_575, "N": 450_814, "NULL": 0},
-        "HOSPICE": {"Y": 1_143_311, "N": 938_078, "NULL": 0},
+        "PARTB":   {"Y": 1_981_734, "N": 102_756, "NULL": 0},
+        "DME":     {"Y": 2_061_092, "N": 23_398, "NULL": 0},
+        "HHA":     {"Y": 1_707_123, "N": 377_367, "NULL": 0},
+        "PMD":     {"Y": 1_632_424, "N": 452_066, "NULL": 0},
+        "HOSPICE": {"Y": 1_143_478, "N": 941_012, "NULL": 0},
     },
 }
 
@@ -147,7 +147,7 @@ def verify_payload(csv_path: Path) -> dict:
     }
     if size != PAYLOAD_BYTES or digest != PAYLOAD_SHA256:
         raise BuildError(
-            "GATE A failed - payload is not the pinned 2026-12-11 snapshot: "
+            "GATE A failed - payload is not the pinned 2026-12-22 snapshot: "
             f"bytes {size} (expected {PAYLOAD_BYTES}), sha256 {digest}"
         )
     return report
@@ -320,7 +320,7 @@ def main(argv=None) -> int:
     a.workdir.mkdir(parents=True, exist_ok=True)
     if a.download:
         import urllib.request
-        csv_path = a.workdir / "OrderReferring_20261210.csv"
+        csv_path = a.workdir / SOURCE_CSV_URL.rsplit("/", 1)[-1]
         print(f"downloading {SOURCE_CSV_URL}")
         req = urllib.request.Request(SOURCE_CSV_URL)
         with urllib.request.urlopen(req, timeout=300) as r, open(csv_path, "wb") as f:

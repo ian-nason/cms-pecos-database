@@ -1,4 +1,4 @@
-# CMS PECOS Order and Referring Database (names-free, snapshot 2026-12-11)
+# CMS PECOS Order and Referring Database (names-free, snapshot 2026-12-22)
 
 A names-free projection of the CMS PECOS **Order and Referring** dataset — the
 weekly extract of every physician and non-physician practitioner who is of a
@@ -8,13 +8,13 @@ database.
 
 | Database table | Contents | Rows |
 |---|---|---:|
-| `order_referring` | NPI + verbatim PARTB/DME/HHA/PMD/HOSPICE flags, one row per payload data row | 2,081,389 |
+| `order_referring` | NPI + verbatim PARTB/DME/HHA/PMD/HOSPICE flags, one row per payload data row | 2,084,490 |
 | `snapshot` | Provenance: snapshot date, extract week, payload URL/SHA-256, counts, license | 1 |
 
 Source: [CMS Order and Referring](https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/order-and-referring),
-snapshot **Order and Referring : 2026-12-11** (PECOS extract week 2026-11-29 to
-2026-12-05), CSV `OrderReferring_20261210.csv`
-(SHA-256 `df59f66636264808de34d2bff887c60ee4e93b6c925b73863080178e494c53da`,
+snapshot **Order and Referring : 2026-12-22** (PECOS extract week 2026-12-13 to
+2026-12-19), CSV `OrderReferring_20261221.csv`
+(SHA-256 `6e79aed8219c63ebef40232fecd3c9b28e72d18bb9690840a07a65f0f930c759`,
 74,419,562 bytes, Last-Modified `Fri, 11 Dec 2026 17:01:43 GMT`, retrieved
 December 20, 2026 from the CMS DCAT catalog `https://data.cms.gov/data.json`).
 
@@ -29,7 +29,7 @@ benefit as of the snapshot date*.
 
 ## Semantics: NULL, N, and Y are three different things
 
-- **`Y`** — the provider CAN order/refer for that benefit, *as of 2026-12-11*.
+- **`Y`** — the provider CAN order/refer for that benefit, *as of 2026-12-22*.
 - **`N`** — the provider is listed but CANNOT order/refer for that benefit.
 - **`NULL`** — the flag cell was empty in the payload. This snapshot contains
   **zero** empty flag cells; the column is nullable so a future snapshot's empty
@@ -43,7 +43,7 @@ Nothing is coerced: flags are stored verbatim (`Y`/`N` text), not booleans.
 
 ## Single-snapshot: a current Y is not historical eligibility
 
-This is a **point-in-time snapshot** dated 2026-12-11. CMS republishes this
+This is a **point-in-time snapshot** dated 2026-12-22. CMS republishes this
 dataset (approximately weekly) and does not version provider history in it. A
 `Y` here does **not** establish that the provider could order/refer on any
 earlier date (e.g. a claim's date of service), and an `N`/absence here does not
@@ -52,7 +52,7 @@ snapshot in force on that date.
 
 ## Known quirk: NPI is not unique
 
-4 NPIs appear on 2 payload rows each (hence 2,081,389 rows over 2,081,385
+4 NPIs appear on 2 payload rows each (hence 2,084,490 rows over 2,084,486
 distinct NPIs), and one of them carries conflicting `PARTB` values (`N` on one
 row, `Y` on the other). The projection preserves the payload row-for-row —
 `source_row` is the 1-based position in the source CSV — rather than silently
@@ -80,7 +80,7 @@ SELECT npi, dme FROM db.order_referring WHERE npi = '1417051921';
 -- Join your claim NPIs: unmatched means UNKNOWN, never N
 SELECT c.npi, orf.dme,
        CASE WHEN orf.npi IS NULL THEN 'unknown (not in snapshot)'
-            WHEN orf.dme = 'Y' THEN 'eligible as of 2026-12-11'
+            WHEN orf.dme = 'Y' THEN 'eligible as of 2026-12-22'
             ELSE 'listed, not DME-eligible' END AS dme_status
 FROM my_claims c LEFT JOIN db.order_referring orf USING (npi);
 
@@ -95,7 +95,7 @@ SELECT * FROM db.snapshot;
 - **GATE A** — payload identity: byte size and SHA-256 equal the pinned values.
 - **GATE B** — structure: exact 8-column header; 10-digit NPIs; flag vocabulary
   closed over `Y` / `N` / empty.
-- **GATE C** — baseline: row count 2,081,389; 2,081,385 distinct NPIs; 4
+- **GATE C** — baseline: row count 2,084,490; 2,084,486 distinct NPIs; 4
   duplicated NPIs; exact per-flag Y/N/NULL counts (independent Python parse).
 - **GATE D** — the built DuckDB reproduces GATE C's counters exactly (row count,
   distinct NPIs, per-flag GROUP BY).
@@ -119,7 +119,7 @@ keeping only the NPI (a public identifier) and eligibility flags.
 python build_database.py --download --workdir data/ \
     --validation-out evidence/validation.json
 # or with a pre-downloaded payload:
-python build_database.py --csv path/to/OrderReferring_20261210.csv --out data/cms-pecos.duckdb
+python build_database.py --csv path/to/OrderReferring_20261221.csv --out data/cms-pecos.duckdb
 ```
 
 Requires Python 3.12+, `duckdb`, and
