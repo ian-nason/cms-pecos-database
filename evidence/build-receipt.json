@@ -1,0 +1,6 @@
+{
+  "git_commit": "3d58d7f17b55b6870b16526e08afd1c58c95040d",
+  "command": "python build_database.py --csv .../OrderReferring_20261221.csv --workdir /home/inason/datapond-scratch/run-20261223-fable/sources/pecos/build --out /home/inason/datapond-scratch/run-20261223-fable/sources/pecos/build/cms-pecos.duckdb --validation-out evidence/validation.json",
+  "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
+  "built_at": "2026-12-23T23:16:03Z"
+}

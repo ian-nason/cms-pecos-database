@@ -1,32 +1,53 @@
 {
   "attach_file": "cms-pecos.duckdb",
   "build": {
-    "built_at": "2026-12-20T21:02:32Z",
-    "command": "/home/inason/datapond-maintenance/datapond-build/src/datapond_build/publish.py --db data/cms-pecos.duckdb --card card.yaml --changelog CHANGELOG.md --dictionary DICTIONARY.md --dataset-id cms-pecos --source-manifest evidence/source-manifest.json --data-date-range snapshot 2026-12-11 (PECOS extract week 2026-11-29..2026-12-05) --manifest-out evidence/release-manifest.json",
-    "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
-    "git_commit": "b684af589b3d7998ad154534db57ccef32588ea1"
+    "built_at": "2026-12-23T23:16:03Z",
+    "command": "python build_database.py --csv .../OrderReferring_20261221.csv --workdir /home/inason/datapond-scratch/run-20261223-fable/sources/pecos/build --out /home/inason/datapond-scratch/run-20261223-fable/sources/pecos/build/cms-pecos.duckdb --validation-out evidence/validation.json",
+    "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
+    "git_commit": "3d58d7f17b55b6870b16526e08afd1c58c95040d"
   },
   "coverage": {
-    "data_date_range": "snapshot 2026-12-11 (PECOS extract week 2026-11-29..2026-12-05)"
+    "data_date_range": "Snapshot 2026-12-22 (PECOS extract week 2026-12-13 to 2026-12-19)"
   },
   "dataset_id": "cms-pecos",
   "dictionary_file": "DICTIONARY.md",
   "files": [
     {
-      "bytes": 32780288,
+      "bytes": 32518144,
       "name": "cms-pecos.duckdb",
       "role": "database",
-      "sha256": "564004b18ad927378b1e068fc2d65695ac4b92f22c4f5b5d08ac59cfd7e59ba2"
+      "sha256": "be3f10abe87dee0d1d6d81be8141ddf889a27cdb9f057f0bbe9e8e46c0a61dcc"
     },
     {
       "bytes": 2342,
       "name": "DICTIONARY.md",
       "role": "dictionary",
-      "sha256": "252ad5eed7e8a55ea899b22c22b98bd9e72cb3adf2bf7fd30681b1a0549dcec6"
+      "sha256": "998d501eb65ecdfa7adb8a44f71c15b6e03e3f100a382db8f2a968e4278b1711"
     }
   ],
   "hf_repo": "Nason/cms-pecos-database",
-  "manifest_version": 1,
+  "manifest_version": 2,
+  "publication": {
+    "command": "/home/inason/datapond-maintenance/datapond-build/src/datapond_build/publish.py --db /home/inason/datapond-scratch/run-20261223-fable/sources/pecos/build/cms-pecos.duckdb --card card.yaml --changelog CHANGELOG.md --dictionary DICTIONARY.md --dataset-id cms-pecos --source-manifest evidence/source-manifest.json --build-receipt evidence/build-receipt.json --data-date-range Snapshot 2026-12-22 (PECOS extract week 2026-12-13 to 2026-12-19) --manifest-out evidence/release-manifest.json",
+    "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
+    "git_commit": "3d58d7f17b55b6870b16526e08afd1c58c95040d",
+    "published_at": "2026-12-23T23:16:21Z"
+  },
+  "reader_checks": {
+    "python": {
+      "base_tables": 2,
+      "duckdb": "1.5.1",
+      "first_table": "order_referring",
+      "first_table_rows": 2084490
+    },
+    "r": {
+      "base_tables": 2,
+      "duckdb": "1.5.5",
+      "first_table": "order_referring",
+      "first_table_rows": 2084490,
+      "rscript": "/home/inason/miniconda3/envs/datapond-r/bin/Rscript"
+    }
+  },
   "rights": {
     "license": "other",
     "license_link": "https://www.usa.gov/government-works",
@@ -34,29 +55,84 @@
   },
   "schema": {
     "table_rows": {
-      "order_referring": 2081389,
+      "order_referring": 2084490,
       "snapshot": 1
     },
     "tables": 2,
-    "total_rows": 2081390
+    "technical_tables_excluded": [
+      "_columns",
+      "_metadata"
+    ],
+    "total_rows": 2084491,
+    "views": []
   },
   "sources": {
     "catalog": {
       "accessLevel": "public",
-      "dataset_csv_uuid": "45c3fcf0-4feb-4362-b2a0-2fad31bd4505",
-      "dataset_title": "Order and Referring : 2026-12-11",
+      "dataset_csv_uuid": "91f8c0e5-ba87-47a5-a235-28df7da774ee",
+      "dataset_title": "Order and Referring : 2026-12-22",
       "dataset_viewer_uuid": "c99b5865-1119-4436-bb80-c5af2773ea1f",
-      "modified": "2026-12-11",
+      "modified": "2026-12-22",
       "publisher": "Office of Enterprise Data and Analytics (OEDA), Centers for Medicare and Medicaid Services (CMS)",
-      "retrieved": "2026-12-20",
+      "retrieved": "2026-12-23",
       "temporal": {
-        "endDate": "2026-12-05",
-        "startDate": "2026-11-29"
+        "endDate": "2026-12-19",
+        "startDate": "2026-12-13"
       },
       "url": "https://data.cms.gov/data.json"
     },
     "data_dictionary": "https://data.cms.gov/resources/order-and-referring-data-dictionary",
-    "edition": "Order and Referring : 2026-12-11 (CMS PECOS weekly extract, week 2026-11-29 .. 2026-12-05)",
+    "diff_vs_previous_release": {
+      "added_npis": 3726,
+      "changed_eligibility_npis": 1370,
+      "changed_per_flag": {
+        "DME": 1,
+        "HHA": 1053,
+        "HOSPICE": 719,
+        "PARTB": 1314,
+        "PMD": 47
+      },
+      "common_npis": 2080760,
+      "evidence": "run-20261223-fable sources/pecos/baseline-and-diff.json",
+      "net_rows": 3101,
+      "new_rows": 2084490,
+      "previous_revision": "faaadda8120fce8eec4bae8bed776cbee633177f",
+      "previous_rows": 2081389,
+      "removed_npis": 625,
+      "transitions": {
+        "DME": {
+          "Y->N": 1
+        },
+        "HHA": {
+          "N->Y": 336,
+          "Y->N": 717
+        },
+        "HOSPICE": {
+          "N->Y": 193,
+          "Y->N": 526
+        },
+        "PARTB": {
+          "N->Y": 475,
+          "Y->N": 839
+        },
+        "PMD": {
+          "N->Y": 25,
+          "Y->N": 22
+        }
+      }
+    },
+    "edition": "Order and Referring : 2026-12-22 (CMS PECOS weekly extract, week 2026-12-13 .. 2026-12-19)",
+    "files": [
+      {
+        "bytes": 74531842,
+        "last_modified": "Tue, 22 Dec 2026 19:44:53 GMT",
+        "name": "OrderReferring_20261221.csv",
+        "retrieved_utc": "2026-12-23T23:12:59Z",
+        "role": "payload CSV (names-free projection source; LAST_NAME/FIRST_NAME never ingested)",
+        "sha256": "6e79aed8219c63ebef40232fecd3c9b28e72d18bb9690840a07a65f0f930c759",
+        "url": "https://data.cms.gov/sites/default/files/2026-12/e6d899e2-52f9-4e6a-8882-b014f1e10a4c/OrderReferring_20261221.csv"
+      }
+    ],
     "landing_page": "https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/order-and-referring",
     "license": "US government work (public domain)",
     "rights": {
@@ -67,8 +143,8 @@
     },
     "scope_note": "Names-free projection: LAST_NAME and FIRST_NAME are never ingested; only NPI, the five eligibility flags, and the payload row number are kept. Single snapshot (2026-12-11) only; not historical eligibility.",
     "source_csv": {
-      "bytes": 74419562,
-      "data_rows": 2081389,
+      "bytes": 74531842,
+      "data_rows": 2084490,
       "header": [
         "NPI",
         "LAST_NAME",
@@ -79,27 +155,27 @@
         "PMD",
         "HOSPICE"
       ],
-      "last_modified": "Fri, 11 Dec 2026 17:01:43 GMT",
-      "retrieved": "2026-12-20",
-      "sha256": "df59f66636264808de34d2bff887c60ee4e93b6c925b73863080178e494c53da",
-      "url": "https://data.cms.gov/sites/default/files/2026-12/5cbb36b7-d149-4542-bb46-9436325bee7c/OrderReferring_20261210.csv"
+      "last_modified": "Tue, 22 Dec 2026 19:44:53 GMT",
+      "retrieved": "2026-12-23",
+      "sha256": "6e79aed8219c63ebef40232fecd3c9b28e72d18bb9690840a07a65f0f930c759",
+      "url": "https://data.cms.gov/sites/default/files/2026-12/e6d899e2-52f9-4e6a-8882-b014f1e10a4c/OrderReferring_20261221.csv"
     }
   },
   "verified": {
-    "data_revision": "c268b3f01f8219659ff44c08b56771ac43f99f01",
+    "data_revision": "95168fabbdb97406f567ac4a9b519afcdd930e82",
     "methods": {
       "DICTIONARY.md": "git-blob-sha1",
       "README.md": "git-blob-sha1",
       "cms-pecos.duckdb": "lfs-sha256",
       "release-manifest.json": "git-blob-sha1"
     },
-    "revision": "faaadda8120fce8eec4bae8bed776cbee633177f",
+    "revision": "c9858e0878d61b7c950cad50db99416aa8862c32",
     "urls": {
-      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/cms-pecos-database/resolve/faaadda8120fce8eec4bae8bed776cbee633177f/DICTIONARY.md",
-      "README.md": "https://huggingface.co/datasets/Nason/cms-pecos-database/resolve/faaadda8120fce8eec4bae8bed776cbee633177f/README.md",
-      "cms-pecos.duckdb": "https://huggingface.co/datasets/Nason/cms-pecos-database/resolve/faaadda8120fce8eec4bae8bed776cbee633177f/cms-pecos.duckdb",
-      "release-manifest.json": "https://huggingface.co/datasets/Nason/cms-pecos-database/resolve/faaadda8120fce8eec4bae8bed776cbee633177f/release-manifest.json"
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/cms-pecos-database/resolve/c9858e0878d61b7c950cad50db99416aa8862c32/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/cms-pecos-database/resolve/c9858e0878d61b7c950cad50db99416aa8862c32/README.md",
+      "cms-pecos.duckdb": "https://huggingface.co/datasets/Nason/cms-pecos-database/resolve/c9858e0878d61b7c950cad50db99416aa8862c32/cms-pecos.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/cms-pecos-database/resolve/c9858e0878d61b7c950cad50db99416aa8862c32/release-manifest.json"
     },
-    "verified_at": "2026-12-20T21:02:36Z"
+    "verified_at": "2026-12-23T23:16:59Z"
   }
 }
